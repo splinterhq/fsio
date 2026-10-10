@@ -1,0 +1,20 @@
+{
+  "tasks": {
+    "dev": "deno run --allow-net --allow-read --allow-env --watch main.ts",
+    "start": "deno run --allow-net --allow-read --allow-env main.ts",
+    "check": "deno fmt --check main.ts tools/smoke_browser.ts && deno lint main.ts tools/smoke_browser.ts && python3 tools/check_html.py && python3 tools/check_links.py && python3 tools/check_contrast.py",
+    "smoke": "deno run --allow-net --allow-read --allow-env --allow-run --allow-write tools/smoke_browser.ts"
+  },
+  "fmt": {
+    "exclude": [
+      "public/",
+      "tools/smoke_marionette.ts"
+    ]
+  },
+  "lint": {
+    "exclude": [
+      "public/",
+      "tools/smoke_marionette.ts"
+    ]
+  }
+}

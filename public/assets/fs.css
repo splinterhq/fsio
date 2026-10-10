@@ -1,0 +1,1778 @@
+/* ============================================================
+   FORESHOCK — design system
+   Instrument panel meets editorial.
+
+   Dark and light are both first-class. Every colour is declared once in a
+   token pair — light is the default block, dark overrides it under
+   [data-theme="dark"] and under prefers-color-scheme when no explicit choice
+   has been made. Nothing in a component may hardcode a colour.
+
+   Accent: signal blue (--accent), plus a cyan trace (--trace) reserved for
+   live signal graphs so a plot never reads as a link.
+   Type: Familjen Grotesk (variable) + IBM Plex Mono. Self-hosted; no visitor
+   request reaches a third party.
+   ============================================================ */
+
+/* ============================================================
+   fonts
+   The unicode-range values are Google's own subsetting, copied verbatim so
+   latin-ext is fetched only when a glyph outside latin actually renders.
+   They MUST stay in sync with the vendored files — a stale unicode-range
+   against a re-subset file is how a page silently loses glyphs.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/familjen-grotesk-var-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/familjen-grotesk-var-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ============================================================
+   tokens — LIGHT is the base
+   Every pair below is contrast-checked; see README "Contrast".
+   ============================================================ */
+
+:root {
+  /* ---- surfaces (cool near-white, faintly blue) ---- */
+  --bg: #ffffff;
+  --bg-2: #f7f9fa;
+  --surface: #ffffff;
+  --surface-2: #f2f5f7;
+  --surface-3: #e6ecf0;
+
+  /* ---- lines ----
+     Two tiers, deliberately. --border and --border-strong are decorative
+     hairlines: card edges, table rules, separators. They carry no information
+     and must stay quiet, so they are nowhere near 3:1 and are not required to
+     be — WCAG 1.4.11 exempts purely decorative boundaries.
+
+     --border-ui is different: it outlines things a user has to FIND and
+     identify — the theme toggle, the nav burger, ghost buttons. A control
+     whose boundary is invisible is a control nobody finds, so this one clears
+     3:1 against every surface it is painted on (3.67:1 on --surface-3). It
+     exists as its own token precisely so raising it cannot make the decorative
+     hairlines heavy. */
+  --border: rgba(18, 24, 29, 0.11);
+  --border-strong: rgba(18, 24, 29, 0.2);
+  --border-ui: rgba(18, 24, 29, 0.58);
+  --grid: rgba(18, 24, 29, 0.045);
+
+  /* ---- text ----
+     --dim carries every label, hint and secondary caption site-wide, so it
+     clears 4.5:1 against the DARKEST surface it is ever painted on
+     (--surface-3), not just against --bg. --faint is decorative only:
+     rules, separators, placeholder glyphs. Never body text. */
+  --text: #12181d;
+  --muted: #4c5760;
+  --dim: #414c54;
+  --faint: #8d979e;
+
+  /* ---- accent: signal blue ----
+     #0a5f92, NOT the dark-mode #1aa3e8. The bright blue measures 2.82:1 on
+     white — unusable for text, and unusable for a focus ring. This is the
+     same value that had to be fixed once already in the dark palette. */
+  --accent: #0a5f92;
+  --accent-hi: #0d5b87;
+  --accent-deep: #073d5c;
+  --accent-ink: #ffffff;
+  --accent-glow: rgba(10, 95, 146, 0.12);
+  --accent-rgb: 10, 95, 146;
+
+  /* ---- trace: the seismograph signal colour ----
+     Darkened from the dark-mode #19d0e3, which disappears on white. Kept
+     independent of --accent so a live plot never reads as a link. */
+  --trace: #0d7f8e;
+  --trace-glow: rgba(13, 127, 142, 0.18);
+
+  /* ---- status ---- */
+  --ok: #1c6b45;
+  --warn: #8a5a06;
+
+  /* ---- type ---- */
+  --font-display: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- geometry ---- */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --maxw: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 0.16s;
+  --t-med: 0.24s;
+
+  color-scheme: light;
+}
+
+/* ---- dark ----
+   An explicit choice, or a system that asks for it and has not been
+   overridden. The `light` value inside the media query is what honours
+   "follow the system, but let me override": `color-scheme: light` there
+   disables the UA's own dark form-control rendering. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0a0d10;
+    --bg-2: #0c1014;
+    --surface: #10151a;
+    --surface-2: #151c22;
+    --surface-3: #1a232a;
+
+    --border: rgba(233, 240, 244, 0.09);
+    --border-strong: rgba(233, 240, 244, 0.17);
+    --border-ui: rgba(233, 240, 244, 0.5);
+    --grid: rgba(233, 240, 244, 0.035);
+
+    --text: #e9eef1;
+    --muted: #a3b0b7;
+    --dim: #8b99a1;
+    --faint: #4c565c;
+
+    --accent: #1aa3e8;
+    --accent-hi: #5abdee;
+    --accent-deep: #0f5f87;
+    --accent-ink: #04121c;
+    --accent-glow: rgba(26, 163, 232, 0.16);
+    --accent-rgb: 26, 163, 232;
+
+    --trace: #19d0e3;
+    --trace-glow: rgba(25, 208, 227, 0.2);
+
+    --ok: #4fca8b;
+    --warn: #e0a548;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0d10;
+  --bg-2: #0c1014;
+  --surface: #10151a;
+  --surface-2: #151c22;
+  --surface-3: #1a232a;
+
+  --border: rgba(233, 240, 244, 0.09);
+  --border-strong: rgba(233, 240, 244, 0.17);
+  --border-ui: rgba(233, 240, 244, 0.5);
+  --grid: rgba(233, 240, 244, 0.035);
+
+  --text: #e9eef1;
+  --muted: #a3b0b7;
+  --dim: #8b99a1;
+  --faint: #4c565c;
+
+  --accent: #1aa3e8;
+  --accent-hi: #5abdee;
+  --accent-deep: #0f5f87;
+  --accent-ink: #04121c;
+  --accent-glow: rgba(26, 163, 232, 0.16);
+  --accent-rgb: 26, 163, 232;
+
+  --trace: #19d0e3;
+  --trace-glow: rgba(25, 208, 227, 0.2);
+
+  --ok: #4fca8b;
+  --warn: #e0a548;
+}
+
+/* ============================================================ reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  /* Anchor jumps clear the sticky nav instead of landing under it. */
+  scroll-padding-top: 84px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color var(--t-med) var(--ease), color var(--t-med) var(--ease);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---- focus ----
+   A visible ring on every interactive element, in both modes. The previous
+   foreshock.io palette had no :focus-visible rule anywhere and its four
+   :focus rules all removed the outline, so a keyboard user had no reliable
+   indicator at all. This is the single most important accessibility
+   affordance on the site. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* Never remove the ring; only add to it. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---- skip link ---- */
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--r-md);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition: top var(--t-fast) var(--ease);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ---- instrument grid ---- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 120% 90% at 50% 0%, #000 30%, transparent 90%);
+}
+
+/* ============================================================ layout */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  padding-block: clamp(72px, 11vw, 140px);
+  position: relative;
+}
+
+.section--tight {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+}
+
+/* ============================================================ type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 6.6vw, 5.2rem);
+  text-wrap: balance;
+}
+
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.lead {
+  font-size: clamp(1.04rem, 1.5vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.prose-muted {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.dim {
+  color: var(--dim);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+/* ---- labels & eyebrows ----
+   The eyebrow is the recurring section marker: a 22px accent rule, an index
+   numeral, then the label. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.label--accent {
+  color: var(--accent);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex: none;
+}
+
+.eyebrow .idx {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* An eyebrow is sometimes the section's only heading (the front page's "01 —
+   What this is"), so it must be able to BE the heading. `* { margin: 0 }`
+   already zeroes the h2 box, but the default line-height and font-size would
+   otherwise shift it out of line with the div case. */
+h2.eyebrow {
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 500;
+}
+
+/* The accent glyph that stands in for "//" in terminal-style labels. */
+.meta-cue {
+  color: var(--accent);
+}
+
+/* ---- prose ---- */
+.prose {
+  max-width: 68ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.prose p + p,
+.prose p + ul,
+.prose ul + p,
+.prose p + h3,
+.prose h3 + p,
+.prose div + p {
+  margin-top: 1.1em;
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose em {
+  color: var(--text);
+}
+
+.prose h3 {
+  color: var(--text);
+  margin-top: 2em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.18rem;
+  letter-spacing: -0.01em;
+}
+
+.prose h4 {
+  color: var(--text);
+  margin-top: 1.8em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.prose a:not(.btn) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--accent-rgb) / 0.4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--t-fast) var(--ease);
+}
+
+.prose a:not(.btn):hover {
+  text-decoration-color: currentColor;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: none;
+}
+
+.prose ul li {
+  position: relative;
+  margin-top: 0.55em;
+}
+
+.prose ul li::before {
+  content: '';
+  position: absolute;
+  left: -1.1em;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose ol li {
+  margin-top: 0.55em;
+  padding-left: 0.3em;
+}
+
+.prose ol li::marker {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.12em 0.36em;
+  color: var(--text);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-block: 2.4em;
+}
+
+/* ============================================================ buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding: 0 var(--pad-x, 18px);
+  --pad-y: 12px;
+  height: calc(var(--pad-y) * 2 + 1em);
+  align-items: center;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 26px var(--accent-glow);
+}
+
+.btn--ghost {
+  border-color: var(--border-ui);
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn--link {
+  padding: 0;
+  height: auto;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+}
+
+.btn--link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.btn--lg {
+  --pad-y: 15px;
+  --pad-x: 24px;
+  font-size: 0.88rem;
+}
+
+.btn--sm {
+  --pad-y: 9px;
+  --pad-x: 14px;
+  font-size: 0.76rem;
+}
+
+.btn .arrow {
+  display: inline-block;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ============================================================ badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border-strong);
+  color: var(--dim);
+}
+
+.badge--accent {
+  border-color: rgb(var(--accent-rgb) / 0.4);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.badge--trust {
+  border-color: rgb(var(--accent-rgb) / 0.3);
+  color: var(--accent-hi);
+  background: var(--accent-glow);
+}
+
+.badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ---- status pills ----
+   Every concept page carries one. A governance project that hides its own
+   gaps is not making a credible governance argument. */
+.status {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 7px 12px;
+  color: var(--dim);
+  background: var(--surface-2);
+}
+
+.status b {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+.status--works {
+  border-color: rgb(var(--accent-rgb) / 0.42);
+}
+
+.status--works b {
+  color: var(--ok);
+}
+
+.status--measured {
+  border-color: var(--border-strong);
+}
+
+.status--measured b {
+  color: var(--accent);
+}
+
+.status--roadmap {
+  border-style: dashed;
+}
+
+.status--roadmap b {
+  color: var(--warn);
+}
+
+/* ============================================================ cards */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.card--hover {
+  transition:
+    transform var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease),
+    box-shadow var(--t-med) var(--ease);
+}
+
+.card--hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 34px -20px rgb(0 0 0 / 0.4);
+}
+
+.card__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+/* ---- instrument corner brackets ---- */
+.ticked {
+  position: relative;
+}
+
+.ticked::before,
+.ticked::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.ticked::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  border-top-left-radius: var(--r-lg);
+}
+
+.ticked::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--border-strong);
+  border-right: 2px solid var(--border-strong);
+  border-bottom-right-radius: var(--r-lg);
+}
+
+/* ============================================================ grids */
+.grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+/* ---- problem / feature tiles ---- */
+.tile__ico {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+/* ---- tenets: 1px gaps over a bordered background draw the separators,
+   so there is no double-border at the seams ---- */
+.tenets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.tenet {
+  background: var(--surface);
+  padding: clamp(22px, 2.4vw, 30px);
+}
+
+.tenet .k {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.tenet b {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.tenet p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ============================================================ section heads */
+.section-head {
+  max-width: 64ch;
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+
+.section-head p {
+  margin-top: 16px;
+}
+
+/* ---- page hero ---- */
+.phero {
+  padding-top: clamp(48px, 7vw, 92px);
+  padding-bottom: clamp(30px, 4vw, 52px);
+}
+
+.phero h1 {
+  max-width: 22ch;
+}
+
+.phero .lead {
+  max-width: 62ch;
+  margin-top: 20px;
+}
+
+/* ============================================================ nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  flex: none;
+}
+
+/* overflow: visible so the round stroke caps are not clipped by the tight
+   viewBox — the trace bleeds a little, by design. */
+.logo svg {
+  overflow: visible;
+  flex: none;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--dim);
+  padding: 7px 11px;
+  border-radius: var(--r-sm);
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  white-space: nowrap;
+}
+
+.nav__link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.nav__link.is-active {
+  color: var(--accent);
+}
+
+.nav__sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border-strong);
+  margin-inline: 8px;
+  flex: none;
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+}
+
+/* ---- theme toggle ---- */
+.theme {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--r-md);
+  color: var(--dim);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+  flex: none;
+}
+
+.theme:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.theme svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Only the icon for the state the button will move TO is shown, which is what
+   makes the aria-label honest: "Switch to dark" and a sun glyph agree. */
+.theme [data-mode='light'] {
+  display: none;
+}
+
+.theme [data-mode='dark'] {
+  display: block;
+}
+
+.theme[aria-pressed='true'] [data-mode='light'] {
+  display: block;
+}
+
+.theme[aria-pressed='true'] [data-mode='dark'] {
+  display: none;
+}
+
+/* ---- burger ---- */
+.nav__burger {
+  display: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--r-md);
+  color: var(--dim);
+  margin-left: auto;
+}
+
+.nav__burger:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 1080px) {
+  .nav__burger {
+    display: grid;
+  }
+
+  .nav__links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 14px var(--gutter) 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.5);
+  }
+
+  .nav__links.is-open {
+    display: flex;
+  }
+
+  .nav__sep {
+    display: none;
+  }
+
+  .nav__actions {
+    margin: 10px 0 0;
+    justify-content: flex-start;
+  }
+
+  .nav__link {
+    padding: 11px 10px;
+  }
+}
+
+/* ============================================================ footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: clamp(44px, 6vw, 72px);
+  margin-top: clamp(40px, 6vw, 80px);
+  background: var(--bg-2);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.7fr repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+}
+
+@media (max-width: 860px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__brand-col {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Heading level is h2, matched to the markup: these label real sections of
+   the document, and an h4 here would be a heading-level jump for anyone
+   navigating by heading. */
+.footer__col h2 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 14px;
+}
+
+.footer__col a {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+  padding: 4px 0;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.footer__col a:hover {
+  color: var(--accent);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(30px, 4vw, 52px);
+  padding-block: 22px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+}
+
+.footer__bottom em {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.footer__license {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--dim);
+  max-width: 46ch;
+}
+
+.footer__license a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================ callouts */
+.callout {
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  padding: 22px 24px;
+}
+
+.callout .label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.callout p {
+  color: var(--muted);
+}
+
+.callout strong {
+  color: var(--text);
+}
+
+.callout--warn {
+  border-left-color: var(--warn);
+}
+
+/* ---- code blocks ----
+   Horizontal scroll on a pre is deliberate and must not leak to the page. */
+pre {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--text);
+  max-width: 100%;
+}
+
+pre .c {
+  color: var(--dim);
+}
+
+pre .k {
+  color: var(--accent);
+}
+
+pre .s {
+  color: var(--ok);
+}
+
+/* ============================================================ docs layout */
+.mlayout {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .mlayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mnav {
+    position: static !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 16px !important;
+    margin-bottom: 8px;
+  }
+
+  .mnav .label {
+    margin-bottom: 10px;
+  }
+
+  .mnav a {
+    display: inline-block;
+    padding: 5px 10px 5px 0 !important;
+    margin-right: 6px;
+    border-left: 0 !important;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mnav a.is-active {
+    border-left: 0 !important;
+    border-bottom-color: var(--accent) !important;
+  }
+}
+
+.mnav {
+  position: sticky;
+  top: 88px;
+  border-right: 1px solid var(--border);
+  padding-right: 22px;
+}
+
+.mnav .label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.mnav a {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--dim);
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.mnav a:hover {
+  color: var(--text);
+}
+
+.mnav a.is-active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.mbody {
+  min-width: 0;
+}
+
+.msec + .msec {
+  margin-top: 52px;
+  padding-top: 52px;
+  border-top: 1px solid var(--border);
+}
+
+.msec > h2 {
+  margin-bottom: 18px;
+}
+
+/* ---- equation block ---- */
+.eqn {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 24px 22px 18px;
+  overflow-x: auto;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 2;
+}
+
+.eqn__cap {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================ tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 560px;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody td:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+
+tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+td .mono,
+th .mono {
+  font-size: 0.84rem;
+}
+
+/* ============================================================ stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.stat {
+  background: var(--surface);
+  padding: 22px 24px;
+}
+
+.stat .v {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.stat .v small {
+  font-size: 0.5em;
+  font-weight: 500;
+  color: var(--dim);
+  margin-left: 3px;
+}
+
+.stat .k {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 8px;
+}
+
+/* ============================================================ glossary */
+.gloss {
+  border-top: 1px solid var(--border);
+}
+
+.gloss__row {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+  padding-block: 22px;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+
+@media (max-width: 720px) {
+  .gloss__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+.gloss__term {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+.gloss__term small {
+  display: block;
+  font-weight: 400;
+  color: var(--dim);
+  font-size: 0.72rem;
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+}
+
+.gloss__def {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+/* ============================================================ faq / accordion */
+.faq {
+  border-top: 1px solid var(--border);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+  padding: 20px 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--text);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.faq__trigger:hover {
+  color: var(--accent);
+}
+
+.faq__trigger .pm {
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.faq__trigger[aria-expanded='true'] .pm {
+  transform: rotate(45deg);
+}
+
+.faq__panel {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height var(--t-med) var(--ease);
+}
+
+.faq__panel > div {
+  padding-bottom: 22px;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+/* ============================================================ stack diagram */
+.stack {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.stack__layer {
+  background: var(--surface);
+  padding: clamp(20px, 2.4vw, 28px) clamp(22px, 3vw, 32px);
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) auto;
+  gap: clamp(14px, 2vw, 28px);
+  align-items: center;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+@media (max-width: 760px) {
+  .stack__layer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+a.stack__layer:hover {
+  background: var(--surface-2);
+}
+
+.stack__tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.stack__body b {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 1.04rem;
+  margin-bottom: 4px;
+}
+
+.stack__body p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.stack__go {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 0.86rem;
+  flex: none;
+}
+
+/* the substrate sits last and reads as foundation, not as an afterthought */
+.stack__layer--base {
+  background: var(--surface-2);
+}
+
+.stack__layer--base .stack__tag {
+  color: var(--accent);
+}
+
+/* ============================================================ code / ascii figures */
+.fig {
+  margin-block: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.fig figcaption {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+.fig pre {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================================ reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Without JS, nothing may stay invisible. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================ misc utilities */
+.stack-v {
+  display: grid;
+  gap: var(--stack, 16px);
+}
+
+.center {
+  text-align: center;
+}
+
+.hairline-top {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.flow > * + * {
+  margin-top: 1.1em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 5px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  color: var(--dim);
+}
+
+.chip--accent {
+  border-color: rgb(var(--accent-rgb) / 0.4);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ============================================================
+   motion
+   One block, at the end, so it wins on specificity ties. Everything that
+   animates in CSS is listed here; JS reads the same media query before it
+   starts any animation of its own.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================ print */
+@media print {
+  body::before,
+  .nav,
+  .footer,
+  .mnav {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

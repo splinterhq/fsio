@@ -1,0 +1,21 @@
+# foreshock.io — static site.
+#
+# The site is hand-written HTML under public/. There is no build step and no
+# generated output: what is committed in public/ is exactly what a static host
+# serves. Keep that property — do not introduce a build artifact directory
+# without a very good reason.
+#
+# Fonts in public/assets/fonts/ are vendored from Google's woff2 subsets (SIL
+# Open Font License 1.1) and ARE committed: see that directory's LICENSE.md.
+# Do not confuse them with build output.
+
+# Nothing here is generated, but if you ever add a tool that writes into
+# public/, bind the rule before the first commit rather than after. Gitignore
+# only binds untracked files, so a file committed before its rule landed stays
+# tracked forever.
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

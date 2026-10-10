@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Foreshock">
+  <title>Foreshock</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#11171d" />
+      <stop offset="70%" stop-color="#0a0d10" />
+      <stop offset="100%" stop-color="#070a0c" />
+    </radialGradient>
+    <linearGradient id="trace" x1="0" y1="0" x2="512" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f5f87" />
+      <stop offset="55%" stop-color="#1aa3e8" />
+      <stop offset="100%" stop-color="#5abdee" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#e9eef1" stroke-opacity="0.08" stroke-width="2" />
+  <line x1="96" y1="256" x2="416" y2="256" stroke="#e9eef1" stroke-opacity="0.10" stroke-width="2" />
+
+  <polyline
+    points="84,256 196,256 222,214 248,256 290,120 326,398 352,256 428,256"
+    fill="none"
+    stroke="url(#trace)"
+    stroke-width="26"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

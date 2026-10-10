@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aldous — the model · Foreshock</title>
+<meta name="description" content="The flagship trained classifier: 82 graduated sensors across emotional, epistemic, partisan and structural axes. One file, fully re-trainable.">
+<link rel="canonical" href="https://foreshock.io/concepts/aldous.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foreshock">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foreshock.io/concepts/aldous.html">
+<meta property="og:title" content="Aldous — the model · Foreshock">
+<meta property="og:description" content="The flagship trained classifier: 82 graduated sensors across emotional, epistemic, partisan and structural axes, with five structural probes for baseline. One file, fully re-trainable.">
+<meta property="og:image" content="https://foreshock.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foreshock — read the room, never the message">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aldous — the model · Foreshock">
+<meta name="twitter:description" content="The flagship trained classifier: 82 graduated sensors across emotional, epistemic, partisan and structural axes, with five structural probes for baseline. One file, fully re-trainable.">
+<meta name="twitter:image" content="https://foreshock.io/assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta name="theme-color" content="#0a0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="preload" href="/assets/fonts/familjen-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fs.css">
+<script>
+/* Resolve the theme before first paint. Kept inline and tiny on purpose: an
+   external script here would arrive after the first frame and flash. */
+(function () {
+  try {
+    var m = localStorage.getItem('fs-theme');
+    if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-theme', m);
+    else document.documentElement.classList.add('no-js');
+  } catch (e) {
+    document.documentElement.classList.add('no-js');
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="container nav__inner">
+    <a class="logo" href="/" aria-label="Foreshock — home">
+      <svg width="30" height="27" viewBox="0 0 44 40" aria-hidden="true">
+        <polyline points="2,22 16,22 20,22 23,8 26,32 29,22 42,22" fill="none"
+          stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Foreshock</span>
+    </a>
+    <button class="nav__burger" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true">
+        <path d="M0 1h17M0 6h17M0 11h17" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+    </button>
+    <div class="nav__links" id="nav-links" data-nav-links>
+          <a class="nav__link" href="/concepts/dace.html">DACE</a>
+          <a class="nav__link is-active" href="concepts/aldous.html">Aldous</a>
+          <a class="nav__link" href="/concepts/splinter.html">Splinter</a>
+          <a class="nav__link" href="/concepts/semsage.html">SemSage</a>
+          <a class="nav__link" href="/concepts/gateway.html">Gateway</a>
+          <a class="nav__link" href="/concepts/dashboard.html">Dashboard</a>
+          <a class="nav__link" href="/concepts/erasure.html">Erasure</a>
+          <a class="nav__link" href="/concepts/vision.html">Vision</a>
+          <a class="nav__link" href="/concepts/dsl.html">The DSL</a>
+          <a class="nav__link" href="/concepts/testing.html">Testing</a>
+      <span class="nav__sep" aria-hidden="true"></span>
+      <a class="nav__link" href="/glossary.html">Glossary</a>
+      <div class="nav__actions">
+        <button class="theme" data-theme-toggle aria-pressed="false">
+          <span class="sr-only">Theme</span>
+          <svg data-mode="light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+          </svg>
+          <svg data-mode="dark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13.5A8.2 8.2 0 1 1 10.5 4a6.6 6.6 0 0 0 9.5 9.5z" />
+          </svg>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="container phero">
+  <div class="eyebrow"><span class="idx">Concept 02</span> The model</div>
+  <h1 class="h1">Aldous</h1>
+  <p class="lead">
+    The flagship trained classifier: 82 graduated sensors across emotional,
+    epistemic, partisan and structural axes, with five structural probes for
+    baseline. One file, about 2.8 MB, fully re-trainable in 45 minutes.
+  </p>
+  <div style="margin-top:24px">
+    <span class="status status--works"><b>Works today</b> Trained, measured, shipping as a store file.</span>
+  </div>
+</header>
+
+<div class="container">
+<div class="mlayout">
+  <nav class="mnav" data-scrollspy aria-label="On this page">
+    <span class="label">On this page</span>
+    <a href="#name">The name</a>
+    <a href="#sensors">The sensors</a>
+    <a href="#graduated">Graduated ladders</a>
+    <a href="#probes">Structural probes</a>
+    <a href="#provenance">Provenance &amp; bias</a>
+    <a href="#output">What you get back</a>
+    <a href="#rebuild">Rebuilding it</a>
+  </nav>
+
+  <div class="mbody prose">
+    <section class="msec" id="name">
+      <h2 class="h2">The name</h2>
+      <p>
+        Aldous is named after <strong>Aldous Huxley</strong>, who wrote about
+        the dangers of over-reliance on partisan and emotional framing in
+        <em>Brave New World</em>. That is the brief, taken literally: this model
+        is built to make partisan and emotional framing <em>measurable</em>.
+      </p>
+      <p>
+        Measurement is only worth having if somebody is willing to look at the
+        output, including when it implicates them. That is the posture this
+        project takes — it is why the dashboard shows you the distance and the
+        similarity separately, why every threshold is a testable constant, and
+        why this page spends a section on bias rather than a footnote.
+      </p>
+      <div class="callout">
+        <span class="label label--accent">The shape of the thing</span>
+        <p>A trained Aldous is a single file: <code>dece/Aldous_2-0/Aldous_2-0.dece</code>. Nothing else is required to score it — no config, no sidecar, no network. The gateway loads it, the store geometry is fixed at creation, and every key inside it carries its own name, its own centroid and (where it has enough examples) its own variance.</p>
+      </div>
+    </section>
+
+    <section class="msec" id="sensors">
+      <h2 class="h2">The sensors</h2>
+      <p>
+        A <em>sensor</em> is one concept, defined by a population of example
+        phrases. Aldous has <strong>82</strong> of them, grouped into families.
+        Each family measures something a human would describe; each sensor is a
+        specific point on that family's scale.
+      </p>
+      <div class="table-wrap" style="margin-block:24px">
+        <table>
+          <thead><tr><th>Family</th><th>What it measures</th><th>Example keys</th></tr></thead>
+          <tbody>
+            <tr><td>Emotional valence</td><td>Base affect, graduated by intensity</td><td class="mono">tension · anger · fear · sadness · joy · hedonism · sexuality · spirituality</td></tr>
+            <tr><td>Epistemic stance</td><td>How confident or hedged the framing is</td><td class="mono">objectivity · subjectivity · certainty · hedging</td></tr>
+            <tr><td>Partisan framing</td><td>Which direction the blame is pointed</td><td class="mono">partisan_l · partisan_r · partisan_c</td></tr>
+            <tr><td>Structural themes</td><td>The content of the conflict itself</td><td class="mono">hate · sexism · conflict · violence · philosophical_tension · change_existential</td></tr>
+            <tr><td>Outlook &amp; action</td><td>Unidirectional axes: always returned, never gated</td><td class="mono">|outlook · |action (each a 5-step ladder)</td></tr>
+            <tr><td>Ambient scalars</td><td>Tone and framing of the message as a whole</td><td class="mono">@Reactionary · @Sarcasm · @Gratitude · @Human_Sycophancy</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The prefixes are not decoration — they change how the gateway treats the
+        row. A <code>|</code> key is always returned and never filtered, an
+        <code>@</code> key is a tone scalar, a <code>%</code> key is a
+        structural probe. The <a href="/concepts/dsl.html">DSL page</a> has the
+        full vocabulary.
+      </p>
+    </section>
+
+    <section class="msec" id="graduated">
+      <h2 class="h2">Graduated ladders</h2>
+      <p>
+        Most families are not one sensor but a <strong>ladder</strong>. <code>tension</code>,
+        <code>+tension</code> and <code>++tension</code> are three separate
+        concepts reading the same family at three intensities. The model
+        reports all three; the dashboard shows them as a spectrum.
+      </p>
+      <p>
+        This matters because intensity is not the same as presence. "I am angry"
+        and "this policy makes me angry" both trip <code>anger</code>, but only
+        the second should reach <code>++anger</code>. A single-threshold
+        classifier cannot tell you which; a graduated ladder can, and the ladder
+        is just more sensors over the same embedding space.
+      </p>
+      <figure class="fig">
+        <pre><code class="c"> anger          +anger        ++anger
+   ░░░░░░░░░░   ░▒▓▓▓▓░░░   ░▒██████▒░░░
+      │            │            │
+      └ ambient    └ personal   └ collective
+                    grievance     / systemic
+</code></pre>
+        <figcaption>One family, three sensors. The model returns all three; intensity is a reading, not a threshold.</figcaption>
+      </figure>
+      <p>
+        The <code>|</code> axes (outlook, action) work slightly differently: they
+        are unidirectional ladders that <em>must always return</em>, because a
+        random gap in an axis breaks the consumer's math and the <em>absence</em>
+        of signal across a run is itself information. Aldous is explicit about
+        this; see <a href="/concepts/gateway.html">the gateway</a>.
+      </p>
+    </section>
+
+    <section class="msec" id="probes">
+      <h2 class="h2">The five structural probes</h2>
+      <p>
+        Beyond the concept sensors, Aldous carries <strong>five structural
+        probes</strong>: <code>%markov_ev</code>, <code>%markov_outlook</code>,
+        <code>%markov_partisan</code>, <code>%markov_epistemic</code> and
+        <code>%markov_structural</code>. A probe reads the <em>ambient intensity
+        of a whole tagged group</em>, not one concept.
+      </p>
+      <p>
+        The probe payload is not hand-written. It is generated by a
+        deterministic trigram Markov chain trained on each group's own member
+        sentences — so the language stays on-distribution for that family while
+        still being varied. <code>semsage reseal</code> regenerates them
+        reproducibly (seed 42, order 3).
+      </p>
+      <p>
+        These five are the model's <strong>five pillars</strong>: the structural
+        baseline any reading is judged against. A document that sits far from
+        its family's probe is doing something the family does not usually do,
+        and the drift band — mean ± 1σ over the probes — quantifies by how much.
+      </p>
+      <div class="callout">
+        <span class="label label--accent">Why the five matter</span>
+        <p>The probes are what turn a list of scores into a <em>reading</em>. Without a baseline, "this text is 0.62 angry" is a bare number. With the <code>%markov_anger</code> probe as a yardstick, it becomes "0.62 angry, against a baseline of 0.31 — twice normal for this family." The drift band is the difference between a score and a measurement.</p>
+      </div>
+    </section>
+
+    <section class="msec" id="provenance">
+      <h2 class="h2">Provenance and bias</h2>
+      <p>
+        Aldous's phrases are <strong>85% human-written, 15% synthetic
+        backfill</strong>. The trainer carries the reason in its own header, and
+        it is worth reproducing verbatim because it is the most important
+        caveat on this entire page:
+      </p>
+      <div class="callout callout--warn">
+        <span class="label" style="color:var(--warn)">Head bias notice, unedited</span>
+        <p>"If a human writes the head, the head will have the bias of the human. If the head is synthetic, it will have the bias in the model's training. If a diverse group of humans writes the head, where the most vulnerable are represented, it will be much more effective. Synthetic backfill <em>from</em> that as needed, but start with a group if you can. Social media works well for this."</p>
+      </div>
+      <p>
+        The point is not a disclaimer. A classifier is a mirror of whoever wrote
+        its examples; if that is not surfaced, the score looks objective when it
+        is not. The <a href="/concepts/dashboard.html">dashboard</a> shows the
+        raw scores and lets you inspect the population behind each one. If you
+        disagree with Aldous's reading, the productive response is to
+        <strong>edit the phrases</strong> — not to distrust the arithmetic.
+        That is what the Shunt Studio is for.
+      </p>
+      <p>
+        For the same reason, concept phrases in this project are licensed
+        <a href="/licensing.html">CC-0</a>: the most valuable and most
+        human-intensive artifact here is the one that most needs wide reuse and
+        contribution.
+      </p>
+    </section>
+
+    <section class="msec" id="output">
+      <h2 class="h2">What a reading looks like</h2>
+      <p>
+        You POST a block of text to the gateway. You get back every concept in
+        the model, each with its similarity, distance and dot product, ordered by
+        ascending distance, plus the five probe baselines and a drift band. One
+        embedding, constant-time scoring, no generation.
+      </p>
+      <div class="table-wrap" style="margin-block:24px">
+        <table>
+          <thead><tr><th>Key</th><th>What it would indicate</th><th>Similarity</th><th>Distance</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">++anger</td><td>Sustained anger at a collective target</td><td class="mono">0.61</td><td class="mono">18.4</td></tr>
+            <tr><td class="mono">hedging</td><td>Uncertainty in the framing</td><td class="mono">0.48</td><td class="mono">21.7</td></tr>
+            <tr><td class="mono">|action</td><td>Position on the action axis</td><td class="mono">0.22</td><td class="mono">27.9</td></tr>
+            <tr><td class="mono">%markov_ev</td><td>Emotional baseline for this reading</td><td class="mono">0.31</td><td class="mono">24.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        These numbers are illustrative, not a captured reading — Aldous's actual
+        response carries all 82 sensors. Load it in the
+        <a href="/concepts/dashboard.html">dashboard</a> to see a real one, or
+        use <a href="/concepts/erasure.html">Latent Concept Erasure</a> to
+        subtract one concept and watch what survives.
+      </p>
+    </section>
+
+    <section class="msec" id="rebuild">
+      <h2 class="h2">Rebuilding it</h2>
+      <p>
+        Aldous is not a binary blob — it is a trainer script you can read and
+        rerun. The committed truth is the text of the trainer, not the store it
+        produces.
+      </p>
+      <div class="table-wrap" style="margin-top:20px">
+        <table>
+          <thead><tr><th>File</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">train/Aldous_2-0</td><td>The trainer. Every sensor call, with its phrases.</td></tr>
+            <tr><td class="mono">train/Aldous_2-0.lua</td><td>The provisioner — computes each concept's centroid and variance.</td></tr>
+            <tr><td class="mono">train/Aldous_2-0.rc</td><td>Bloom label map: name → 64-bit routing mask.</td></tr>
+            <tr><td class="mono">dece/Aldous_2-0/Aldous_2-0.dece</td><td>The trained output. Generated, not committed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:20px">
+        Editing a phrase and re-running rebuilds the affected concept. The
+        <a href="/concepts/semsage.html">SemSage</a> CLI wraps the whole
+        lifecycle — <code>retrain</code>, <code>reseal</code>,
+        <code>restart</code> — so tuning a model is a text edit and a shell
+        command, not a pipeline.
+      </p>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn--primary" href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Get the source <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href="/concepts/dsl.html">How sensors are written</a>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col footer__brand-col">
+        <a class="logo" href="/" aria-label="Foreshock — home">
+          <svg width="28" height="25" viewBox="0 0 44 40" aria-hidden="true">
+            <polyline points="2,22 16,22 20,22 23,8 26,32 29,22 42,22" fill="none"
+              stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Foreshock</span>
+        </a>
+        <p class="footer__license">
+          Read the room, never the message. Geometry, not a black box. Prose is
+          <a href="/licensing.html">CC-0</a>; code is Apache-2.0.
+        </p>
+      </div>
+      <div class="footer__col">
+        <h2>Concepts</h2>
+        <a href="/concepts/dace.html">DACE — the method</a>
+        <a href="/concepts/aldous.html">Aldous — the model</a>
+        <a href="/concepts/splinter.html">Splinter — the substrate</a>
+        <a href="/concepts/semsage.html">SemSage — the toolkit</a>
+      </div>
+      <div class="footer__col">
+        <h2>Surfaces</h2>
+        <a href="/concepts/gateway.html">The gateway</a>
+        <a href="/concepts/dashboard.html">Dashboard &amp; Shunt Studio</a>
+        <a href="/concepts/erasure.html">Latent Concept Erasure</a>
+        <a href="/concepts/vision.html">Vision</a>
+      </div>
+      <div class="footer__col">
+        <h2>Project</h2>
+        <a href="/governance.html">Governance</a>
+        <a href="/glossary.html">Glossary</a>
+        <a href="/licensing.html">Licensing</a>
+        <a href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Foreshock</span>
+      <span>"<em>Words can be like X-rays if you use them properly — they'll go through anything.</em>" — Aldous Huxley</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/fs.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision · Foreshock</title>
+<meta name="description" content="Scoring images against a text-trained model through a genuinely shared latent space — with the measured alignment numbers, the caveats, and the remedy that actually works.">
+<link rel="canonical" href="https://foreshock.io/concepts/vision.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foreshock">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://foreshock.io/concepts/vision.html">
+<meta property="og:title" content="Vision · Foreshock">
+<meta property="og:description" content="Scoring images against a text-trained model through a genuinely shared latent space — with the measured alignment numbers, the caveats, and the remedy that actually works.">
+<meta property="og:image" content="https://foreshock.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foreshock — read the room, never the message">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vision · Foreshock">
+<meta name="twitter:description" content="Scoring images against a text-trained model through a genuinely shared latent space — with the measured alignment numbers, the caveats, and the remedy that actually works.">
+<meta name="twitter:image" content="https://foreshock.io/assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta name="theme-color" content="#0a0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="preload" href="/assets/fonts/familjen-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fs.css">
+<script>
+/* Resolve the theme before first paint. Kept inline and tiny on purpose: an
+   external script here would arrive after the first frame and flash. */
+(function () {
+  try {
+    var m = localStorage.getItem('fs-theme');
+    if (m === 'light' || m === 'dark') document.documentElement.setAttribute('data-theme', m);
+    else document.documentElement.classList.add('no-js');
+  } catch (e) {
+    document.documentElement.classList.add('no-js');
+  }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="container nav__inner">
+    <a class="logo" href="/" aria-label="Foreshock — home">
+      <svg width="30" height="27" viewBox="0 0 44 40" aria-hidden="true">
+        <polyline points="2,22 16,22 20,22 23,8 26,32 29,22 42,22" fill="none"
+          stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Foreshock</span>
+    </a>
+    <button class="nav__burger" data-nav-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true">
+        <path d="M0 1h17M0 6h17M0 11h17" stroke="currentColor" stroke-width="1.4" />
+      </svg>
+    </button>
+    <div class="nav__links" id="nav-links" data-nav-links>
+          <a class="nav__link" href="/concepts/dace.html">DACE</a>
+          <a class="nav__link" href="/concepts/aldous.html">Aldous</a>
+          <a class="nav__link" href="/concepts/splinter.html">Splinter</a>
+          <a class="nav__link" href="/concepts/semsage.html">SemSage</a>
+          <a class="nav__link" href="/concepts/gateway.html">Gateway</a>
+          <a class="nav__link" href="/concepts/dashboard.html">Dashboard</a>
+          <a class="nav__link" href="/concepts/erasure.html">Erasure</a>
+          <a class="nav__link is-active" href="/concepts/vision.html">Vision</a>
+          <a class="nav__link" href="/concepts/dsl.html">The DSL</a>
+          <a class="nav__link" href="/concepts/testing.html">Testing</a>
+      <span class="nav__sep" aria-hidden="true"></span>
+      <a class="nav__link" href="/glossary.html">Glossary</a>
+      <div class="nav__actions">
+        <button class="theme" data-theme-toggle aria-pressed="false">
+          <span class="sr-only">Colour theme</span>
+          <svg data-mode="light" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" /><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" />
+          </svg>
+          <svg data-mode="dark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13.5A8.2 8.2 0 1 1 10.5 4a6.6 6.6 0 0 0 9.5 9.5z" />
+          </svg>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="container phero">
+  <div class="eyebrow"><span class="idx">Concept 08</span> The modality</div>
+  <h1 class="h1">Vision</h1>
+  <p class="lead">
+    An image can be scored against a text-trained model, because the vision
+    encoder was fitted to the text encoder's latent space with the text tower
+    frozen. It's a genuinely shared space — not two models that happen to look
+    alike.
+  </p>
+  <div style="margin-top:24px">
+    <span class="status status--measured"><b>Works, with caveats</b> The pipeline is correct. The measurement harness under-reads, and this page says where.</span>
+  </div>
+</header>
+
+<div class="container">
+<div class="mlayout">
+  <nav class="mnav" data-scrollspy aria-label="On this page">
+    <span class="label">On this page</span>
+    <a href="#shared">A shared space</a>
+    <a href="#path">The path</a>
+    <a href="#frame">The frame</a>
+    <a href="#measured">What was measured</a>
+    <a href="#harness">Why the harness under-reads</a>
+    <a href="#seed">Seed your own</a>
+  </nav>
+
+  <div class="mbody prose">
+    <section class="msec" id="shared">
+      <h2 class="h2">A genuinely shared space</h2>
+      <p>
+        <code>nomic-embed-vision-v1.5</code> wasn't trained next to the text
+        encoder — it was fitted <em>into</em> it. The text tower is frozen and
+        the vision tower learns to produce vectors the text tower would have
+        produced for the matching meaning. That's the difference between a shared
+        space and two spaces that happen to overlap.
+      </p>
+      <p>
+        So an image and the sentence describing it land near each other in the
+        same 768 dimensions a text model uses. Everything downstream of "we have
+        a query vector" is modality-blind: an image gets the same gates, the same
+        elbow, and — worth noting — <a href="/concepts/erasure.html">erasure</a>
+        for free. Erasing violence from a photograph works today and was not
+        built for.
+      </p>
+      <div class="callout">
+        <span class="label label--accent">One deliberate omission</span>
+        <p>There is no vision lane on the shared-memory bus, and there won't be. No GGUF exists for this model and llama.cpp's multimodal support has no EVA02 architecture, so nothing on this machine can produce those vectors through the existing inference path. A lane that silently never fills is worse than no lane.</p>
+      </div>
+    </section>
+
+    <section class="msec" id="path">
+      <h2 class="h2">The path</h2>
+      <div class="eqn" style="text-align:left;font-size:0.86rem;line-height:2.1">
+        POST /api/v1/score?modality=image<br>
+        Content-Type: image/jpeg<br>
+        <span class="c"># raw image bytes — same endpoint as text</span><br><br>
+        gateway → visionembedder (loopback :8093)<br>
+        &nbsp;&nbsp;→ ONNX forward pass → CLS embedding<br>
+        &nbsp;&nbsp;→ <strong>centered</strong> frame (default)<br>
+        &nbsp;&nbsp;→ rescale to the corpus's median magnitude<br>
+        &nbsp;&nbsp;→ same scoring path as text
+      </div>
+      <p>
+        The vision tower runs as a <strong>separate, optional service</strong>,
+        deliberately not part of bringing a model up. A broken or memory-hungry
+        vision tower must not be able to fail the text path — text scoring is
+        byte-identical whether the tower is running or not.
+      </p>
+      <p>
+        An image request with no tower configured gets a hard <code>501</code>
+        naming the fix. It does not fall through to the text embedder, because
+        scoring a JPEG that was never decoded and returning a confident,
+        entirely wrong spectrum is the failure mode this whole project is built to
+        avoid.
+      </p>
+    </section>
+
+    <section class="msec" id="frame">
+      <h2 class="h2">The frame is the biggest lever, and it's not in the model card</h2>
+      <p>
+        After the forward pass you have to choose what "normalized" means. The
+        documented choice is <code>l2</code> — L2-normalize and move on.
+      </p>
+      <p>
+        This project's default is <code>centered</code>: subtract the per-vector
+        mean, then L2-normalize. That is worth <strong>+69%</strong> on measured
+        cross-modal pairs, and the reason is specific rather than general:
+      </p>
+      <ul>
+        <li>The raw vision vector carries a <strong>large constant offset</strong> — a mean of −117 against a standard deviation of 98.</li>
+        <li>Cosine similarity is invariant to scale but <strong>not</strong> to a mean offset.</li>
+        <li>The vectors in these stores are <strong>not</strong> layer-normalized, because the corpus builder doesn't do that step.</li>
+      </ul>
+      <p>
+        So <code>l2</code> is right when you compare against embeddings from
+        Nomic's own pipeline, and wrong here. Use <code>?frame=</code> to switch
+        per request — a typo gets a <code>400</code> naming both valid values,
+        never a silent fall-through, and it's rejected outright on text queries.
+      </p>
+      <div class="callout callout--warn">
+        <span class="label" style="color:var(--warn)">Precision is a real trade</span>
+        <p>The default weights are <code>int8</code>: ~250 MB, 0.1–0.2 s/image,
+        cosine <strong>0.9756</strong> against the fp32 reference. That drift is
+        the same order as the signal a correct-vs-incorrect pair separates by
+        (~0.03–0.05), so int8 can reorder close ranks. fp32 is ~540 MB at
+        0.24 s/image and is the right call on a machine with room; int8 is the
+        default because fp32 doesn't fit beside the gateway on a memory-tight
+        host. Every number the harness prints carries this caveat next to it.</p>
+      </div>
+    </section>
+
+    <section class="msec" id="measured">
+      <h2 class="h2">What was measured</h2>
+      <p>
+        A 15-image affect corpus plus a 6-image concrete control, scored against
+        Aldous, sorted by <em>similarity</em>:
+      </p>
+      <div class="table-wrap" style="margin-block:22px">
+        <table>
+          <thead><tr><th>Concept type</th><th>Top-1</th><th>Median margin</th></tr></thead>
+          <tbody>
+            <tr><td>Concrete — cat, car, forest, mountain</td><td><strong>100%</strong> (6/6)</td><td>1.84×</td></tr>
+            <tr><td>Abstract affect — funeral, rage, storm</td><td>47% (7/15)</td><td>0.98×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The concrete control at 100% is the important row: it exercises the whole
+        chain — gateway, service, ONNX, frame, magnitude rescale, scoring — and
+        finds no fault in it. On this store, an image query reaches similarity
+        around <strong>0.09</strong> against a text concept, while the equivalent
+        sentence reaches <strong>0.70</strong>. An image conveys roughly an eighth
+        of what the matching sentence does.
+      </p>
+      <p>
+        That is not a bug in the pipeline. It is what happens when you ask a
+        vision tower — which is excellent at objects and scenes — to name an
+        abstract affect. Cross-modal cosine in this space tops out around 0.13,
+        which is normal for the modality gap.
+      </p>
+    </section>
+
+    <section class="msec" id="harness">
+      <h2 class="h2">Why the harness under-reads</h2>
+      <div class="callout callout--warn">
+        <span class="label" style="color:var(--warn)">The honest caveat</span>
+        <p>Those numbers come from a harness whose corpus was <strong>keyword-fetched</strong> from a stock image source, with labels <strong>inferred from the search query and never verified</strong>. A photograph of a wedding is not an abstract affect label — it's a concrete situation that carries affect. In practice, Aldous classifies real photographs correctly with no vision reinforcement at all: family photos, difficult images, moments of grief and ceremony all resolve to the right occasion's concept.</p>
+        <p style="margin-top:12px">So the machinery is fine and the labels were not. A manifest of personally-labelled photographs is the missing artifact. Treat any number from this harness as provisional until it's run on one.</p>
+      </div>
+      <p>
+        Two measurement traps the harness exists to avoid, both of which produced
+        confidently wrong numbers first:
+      </p>
+      <ul>
+        <li><strong>Exact-key top-1 is near-meaningless.</strong> Aldous's 82 sensors cover far fewer distinct concepts — <code>violence</code> exists as three graduated tiers, so asking whether <code>++violence</code> ranked first also demands the photograph decide an <em>intensity</em>. The harness reports concept <em>families</em> alongside exact keys for exactly this reason.</li>
+        <li><strong>The gateway ranks by distance, not similarity.</strong> For an image these disagree in sign: a concept seeded from a small image population has high similarity and enormous distance, because its diagonal variance is near zero wherever the images agreed, and each such dimension hits the variance floor at 100× weight. A three-image sensor measured similarity 0.88 at distance 118 — last of nine. <strong>Sort image results by similarity.</strong></li>
+      </ul>
+    </section>
+
+    <section class="msec" id="seed">
+      <h2 class="h2">Seed your own images — the actual remedy</h2>
+      <p>
+        If your concept is concrete, don't train it on text. Feed it
+        photographs:
+      </p>
+      <div class="eqn" style="text-align:left;font-size:0.86rem;line-height:2.1">
+        semsage vision-ingest &lt;model&gt;.dece &lt;key&gt; &lt;label&gt; image1.jpg image2.jpg …
+      </div>
+      <p>
+        This provisions a concept from a population of <em>images</em>, using
+        the same centroid and variance maths as a text sensor — so it is the same
+        kind of object, scored the same way, with no special case anywhere in the
+        scorer. One seeded key built from three photographs scored a matching
+        image at <strong>0.84–0.88</strong> where every text concept sat around
+        0.09.
+      </p>
+      <p>
+        That is the shape of the whole result: plain alignment finds the
+        neighbourhood; seeding makes the match sharp and immune to a neighbouring
+        concept winning the distance ranking. The dashboard's Vision tab sorts
+        by similarity for this reason and says so.
+      </p>
+      <p>
+        One thing to know if you try it: a seeded key is <strong>written and
+        invisible</strong> until you restart, because the gateway caches its key
+        set at startup. That reads exactly like a failed write, which is why the
+        command tells you to restart.
+      </p>
+    </section>
+  </div>
+</div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col footer__brand-col">
+        <a class="logo" href="/" aria-label="Foreshock — home">
+          <svg width="28" height="25" viewBox="0 0 44 40" aria-hidden="true">
+            <polyline points="2,22 16,22 20,22 23,8 26,32 29,22 42,22" fill="none"
+              stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Foreshock</span>
+        </a>
+        <p class="footer__license">
+          Read the room, never the message. Geometry, not a black box. Prose is
+          <a href="/licensing.html">CC-0</a>; code is Apache-2.0.
+        </p>
+      </div>
+      <div class="footer__col">
+        <h2>Concepts</h2>
+        <a href="/concepts/dace.html">DACE — the method</a>
+        <a href="/concepts/aldous.html">Aldous — the model</a>
+        <a href="/concepts/splinter.html">Splinter — the substrate</a>
+        <a href="/concepts/semsage.html">SemSage — the toolkit</a>
+      </div>
+      <div class="footer__col">
+        <h2>Surfaces</h2>
+        <a href="/concepts/gateway.html">The gateway</a>
+        <a href="/concepts/dashboard.html">Dashboard &amp; Shunt Studio</a>
+        <a href="/concepts/erasure.html">Latent Concept Erasure</a>
+        <a href="/concepts/vision.html">Vision</a>
+      </div>
+      <div class="footer__col">
+        <h2>Project</h2>
+        <a href="/governance.html">Governance</a>
+        <a href="/glossary.html">Glossary</a>
+        <a href="/licensing.html">Licensing</a>
+        <a href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Source</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Foreshock</span>
+      <span>"<em>Words can be like X-rays if you use them properly — they'll go through anything.</em>" — Aldous Huxley</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/fs.js"></script>
+</body>
+</html>
