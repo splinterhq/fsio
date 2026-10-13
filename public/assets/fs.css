@@ -377,12 +377,33 @@ body::before {
 }
 
 .section {
-  padding-block: clamp(72px, 11vw, 140px);
+  padding-block: clamp(72px, 11vw, 80px);
   position: relative;
 }
 
+.section a {
+  text-decoration: underline;
+}
+
+.section a:hover {
+  text-decoration: none;
+}
+
 .section--tight {
-  padding-block: clamp(48px, 7vw, 88px);
+  padding-block: clamp(48px, 7vw, 40px);
+}
+
+.section--tight a {
+  text-decoration: underline;
+  color: steelblue;
+}
+
+.section--tight a:hover {
+  text-decoration: none;
+}
+
+.section--tight ul {
+  font-family: var(--font-display);
 }
 
 .divider {
