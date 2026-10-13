@@ -114,7 +114,7 @@
   <h2 class="eyebrow"><span class="idx">Who</span> This Collection Is For</h2>
   <p class="lead" style="max-width:98ch;margin-bottom:36px">
   This collection is primarily aimed at researchers or enthusiasts who are interested in learning more about
-  the <a class="section" href="https://en.wikipedia.org/wiki/Information_geometry">Geometry</a> that binds our language together in a safe, privacy and freedom-respecting way
+  the <a href="https://en.wikipedia.org/wiki/Information_geometry">Geometry</a> that binds our language together in a safe, privacy and freedom-respecting way
   without the use of Large Language Models (LLMs) or risk of any third-party telemetry. All dependencies in this
   collection are built on and with free &amp; open source software, including the <a href="https://en.wikipedia.org/wiki/BERT_(language_model)">bidirectional
   encoding models</a> that are used to vectorize text and images. The following groups of people are specifically
@@ -234,10 +234,9 @@
 </section>
 
 <section class="container section">
-  <h2 class="eyebrow"><span class="idx">Now</span> Is The Answer To When You Can Use It!</div>
-  <h2 class="h2" style="max-width:26ch;margin-bottom:18px">Aldous, measured.</h2>
-  <p class="lead" style="max-width:62ch;margin-bottom:36px">
-    Aldous is a real trained model with a real white paper, not a diagram. It
+  <h2 class="eyebrow"><span class="idx">Now</span> Is The Answer To When You Can Use It!</h2>
+  <p class="lead" style="max-width:98ch;margin-bottom:36px">
+    Aldous is a real trained model with a real paper with real math, not a diagram. It
     reads graduated axes — intensity, framing, tone — and it names the Huxley
     lineage it was built against.
   </p>
@@ -268,8 +267,13 @@
 
 <section class="container section">
   <h2 class="eyebrow"><span class="idx">How</span> To Use And Explore It</h2>
-  <div class="prose" style="max-width:70ch">
-    <p>This is research software, and the site says so wherever it matters. Some things here are finished and measured; some are mid-build. Where a claim is provisional, the page says <strong>provisional</strong> rather than rounding up. Three you should know before you read further:</p>
+  <p class="lead" style="max-width:98ch;margin-bottom:36px">
+  You need a Debian 12+ system (or Debian-based such as Ubuntu) for everything here to work well for you.
+  The easiest way is to use git to clone the <a href="https://codeberg.org/timthepost/semsage">SemSage</a>
+  repository and follow the installation instructions. It's a couple of install scripts; nothing frightening.
+  </p>
+  <div class="prose" style="max-width:100ch">
+    <p><em><strong>This is research software</strong></em>, and the site says so wherever it matters. Some things here are finished and measured; some are mid-build. Where a claim is provisional, the page says <strong>provisional</strong> rather than rounding up. Three you should know before you read further:</p>
     <ul>
       <li><strong>Observed-intent trip thresholds are not enforced on the server.</strong> The per-key trip configuration is parsed and stored, but the gateway does not yet compare against it. Trip decisions today are client policy. That is a deliberate staging choice, not an oversight, and the <a href="/concepts/erasure.html">Shunt Studio</a> says "would trip" for exactly this reason.</li>
       <li><strong>The vision alignment harness under-reads.</strong> Its corpus was keyword-fetched and its labels inferred from the search query, never verified. The pipeline is sound — the labels were not. Treat every number from that harness as provisional until it runs on personally-labelled photographs.</li>
