@@ -17,7 +17,12 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS = os.path.join(ROOT, "public", "assets", "fs.css")
+# Defaults to the exported tree, like the other two checkers, so one `check`
+# run reads one consistent set of files. The CSS is copied verbatim, so this
+# reads the same either way.
+CSS = os.path.join(
+    ROOT, sys.argv[1] if len(sys.argv) > 1 else "dist", "assets", "fs.css"
+)
 
 BLOCK = r"\{([^{}]*)\}"
 
@@ -154,6 +159,10 @@ def audit(mode_label, tokens):
 
 
 def main():
+    if not os.path.isfile(CSS):
+        print(f"{CSS} does not exist — run `deno task export` first.")
+        return 2
+
     with open(CSS, encoding="utf-8") as f:
         css = f.read()
 

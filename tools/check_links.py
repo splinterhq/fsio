@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Verify every internal link and asset reference in public/ resolves.
+"""Verify every internal link and asset reference resolves.
+
+Defaults to the exported tree in dist/ rather than to public/, because public/
+is the source: its pages carry `<!--#include nav.html-->` markers, so every
+link in the site furniture would go unchecked. Run `deno task export` first,
+or pass a directory explicitly.
 
 Exits non-zero on anything broken, so it drops into CI unchanged.
 
@@ -14,7 +19,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUB = os.path.join(ROOT, "public")
+PUB = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "dist")
 
 ATTRS = ("href", "src")
 
@@ -41,6 +46,10 @@ def css_refs(path):
 
 
 def main():
+    if not os.path.isdir(PUB):
+        print(f"{PUB} does not exist — run `deno task export` first.")
+        return 2
+
     errors = []
     external = set()
     pages = 0

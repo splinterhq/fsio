@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Structural checks on the HTML in public/.
+"""Structural checks on the site HTML.
+
+Defaults to the exported tree in dist/ rather than to public/, because public/
+is the source: its pages carry `<!--#include nav.html-->` markers, so checking
+them raw would silently skip every link and every id in the site furniture —
+the exact coverage this file exists to provide. Run `deno task export` first,
+or pass a directory explicitly.
 
 Not a full validator — this checks the specific ways a hand-written static site
 actually breaks:
@@ -22,7 +28,7 @@ from collections import Counter
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUB = os.path.join(ROOT, "public")
+PUB = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "dist")
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
         "link", "meta", "param", "source", "track", "wbr"}
@@ -156,6 +162,10 @@ def check(path, rel):
 
 
 def main():
+    if not os.path.isdir(PUB):
+        print(f"{PUB} does not exist — run `deno task export` first.")
+        return 2
+
     total = 0
     pages = 0
     for dirpath, _, filenames in os.walk(PUB):

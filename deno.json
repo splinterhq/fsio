@@ -2,7 +2,8 @@
   "tasks": {
     "dev": "deno run --allow-net --allow-read --allow-env --watch main.ts",
     "start": "deno run --allow-net --allow-read --allow-env main.ts",
-    "check": "deno fmt --check main.ts tools/smoke_browser.ts && deno lint main.ts tools/smoke_browser.ts && python3 tools/check_html.py && python3 tools/check_links.py && python3 tools/check_contrast.py",
+    "export": "deno run --allow-read --allow-write --allow-env tools/export.ts",
+    "check": "deno fmt --check main.ts tools/render.ts tools/export.ts tools/smoke_browser.ts && deno lint main.ts tools/render.ts tools/export.ts tools/smoke_browser.ts && deno task export && python3 tools/strip_furniture.py --check && python3 tools/check_html.py dist && python3 tools/check_links.py dist && python3 tools/check_contrast.py dist",
     "smoke": "deno run --allow-net --allow-read --allow-env --allow-run --allow-write tools/smoke_browser.ts"
   },
   "fmt": {
