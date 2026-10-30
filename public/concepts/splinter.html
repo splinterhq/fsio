@@ -236,7 +236,7 @@
           <li><strong>Multi-machine replication.</strong> Use a real database.</li>
           <li><strong>Durable ACID transactions.</strong> The seqlock is crash-consistent, not ACID.</li>
           <li><strong>Runtime schema evolution.</strong> Geometry is fixed at creation.</li>
-          <li><strong>High-cardinality keyspaces without a slot plan.</strong> There is no eviction.</li>
+          <li><strong>High-cardinality keyspaces without a slot plan.</strong> There is no eviction, unless you implement LRU/TTL or your own schema with the provided time utilities.</li>
           <li><strong>Workloads that cannot tolerate retry.</strong> If <code>EAGAIN</code> is unacceptable, this is the wrong store.</li>
         </ul>
       </div>
