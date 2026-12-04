@@ -101,11 +101,24 @@
     const burger = document.querySelector('[data-nav-toggle]');
     const links = document.querySelector('[data-nav-links]');
     if (!burger || !links) return;
+    const dropdowns = [...links.querySelectorAll('.nav__dropdown')];
 
     const setOpen = (open) => {
       links.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     };
+
+    // Keep the menu groups mutually exclusive. The `toggle` event also fires
+    // when a summary is activated from the keyboard, so this does not depend on
+    // a particular pointer interaction.
+    dropdowns.forEach((dropdown) => {
+      dropdown.addEventListener('toggle', () => {
+        if (!dropdown.open) return;
+        dropdowns.forEach((other) => {
+          if (other !== dropdown) other.open = false;
+        });
+      });
+    });
 
     burger.addEventListener('click', () => {
       setOpen(burger.getAttribute('aria-expanded') !== 'true');

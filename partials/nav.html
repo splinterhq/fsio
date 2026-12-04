@@ -18,18 +18,41 @@
       </svg>
     </button>
     <div class="nav__links" id="nav-links" data-nav-links>
-      <a class="nav__link" href="/concepts/dace.html">DACE</a>
-      <a class="nav__link" href="/concepts/aldous.html">Aldous</a>
-      <a class="nav__link" href="/concepts/splinter.html">Splinter</a>
-      <a class="nav__link" href="/concepts/semsage.html">SemSage</a>
-      <a class="nav__link" href="/concepts/gateway.html">Gateway</a>
-      <a class="nav__link" href="/concepts/dashboard.html">Tools</a>
-      <a class="nav__link" href="/concepts/erasure.html">Erasure</a>
-      <a class="nav__link" href="/concepts/vision.html">Vision</a>
-      <a class="nav__link" href="/concepts/dsl.html">DSL</a>
-      <a class="nav__link" href="/concepts/testing.html">Testing</a>
-      <a class="nav__link" href="https://blog.foreshock.io">Blog</a>
-      <a class="nav__link" href="https://codeberg.org/timthepost/semsage" target="_blank">Code</a>
+      <details class="nav__dropdown">
+        <summary class="nav__link">Models</summary>
+        <div class="nav__menu">
+          <a class="nav__link" href="/concepts/aldous.html">Aldous</a>
+          <span class="nav__link nav__link--pending">Rain</span>
+        </div>
+      </details>
+      <details class="nav__dropdown">
+        <summary class="nav__link">Concepts</summary>
+        <div class="nav__menu">
+          <a class="nav__link" href="/concepts/erasure.html">Linear Concept Erasure (LCE)</a>
+          <a class="nav__link" href="/concepts/dsl.html">DACE's Domain Specific Language</a>
+          <a class="nav__link" href="/concepts/testing.html">Variance &amp; Tolerance Testing</a>
+          <a class="nav__link" href="/concepts/vision.html">Vision Reinforcement</a>
+        </div>
+      </details>
+      <details class="nav__dropdown">
+        <summary class="nav__link">Tools</summary>
+        <div class="nav__menu">
+          <a class="nav__link" href="/concepts/semsage.html">Semsage</a>
+          <a class="nav__link" href="/concepts/splinter.html">Splinter</a>
+          <a class="nav__link" href="/concepts/gateway.html">Gateway</a>
+          <span class="nav__link nav__link--pending">Octopus 3</span>
+          <span class="nav__link nav__link--pending">Visualizer</span>
+        </div>
+      </details>
+      <details class="nav__dropdown">
+        <summary class="nav__link">Work</summary>
+        <div class="nav__menu">
+          <a class="nav__link" href="https://blog.foreshock.io">Research Blog</a>
+          <a class="nav__link" href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Code Repositories</a>
+          <span class="nav__link nav__link--pending">Publications</span>
+          <a class="nav__link" href="mailto:hello@foreshock.io">Contact &amp; Collaborate</a>
+        </div>
+      </details>
       <span class="nav__sep" aria-hidden="true"></span>
       <div class="nav__actions">
         <button class="theme" data-theme-toggle aria-pressed="false">

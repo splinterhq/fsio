@@ -1028,6 +1028,54 @@ h2.eyebrow {
   margin-left: auto;
 }
 
+.nav__dropdown {
+  position: relative;
+}
+
+.nav__dropdown summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav__dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav__dropdown summary::after {
+  content: "⌄";
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--dim);
+  font-size: 0.7em;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.nav__dropdown[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.nav__menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.5);
+}
+
+.nav__menu .nav__link {
+  display: block;
+}
+
+.nav__link--pending {
+  color: var(--dim);
+  cursor: default;
+}
+
 .nav__link {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1149,6 +1197,23 @@ h2.eyebrow {
 
   .nav__sep {
     display: none;
+  }
+
+  .nav__dropdown {
+    width: 100%;
+  }
+
+  .nav__dropdown summary {
+    width: 100%;
+  }
+
+  .nav__menu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 4px 14px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .nav__actions {
