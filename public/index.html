@@ -47,7 +47,6 @@
 <!--#include nav.html-->
 
 <main id="main">
-
 <header class="container section">
   <h1 class="display" style="max-width:30ch">Read the room instead of trying to parse it.</h1>
   <p class="lead" style="max-width:98ch;margin-top:24px">
@@ -58,26 +57,18 @@
     decision and its reason.
   </p>
   <p class="lead" style="max-width:98ch;margin-top:24px">
-    Our research puts Trust &amp; Safety back in the hands of the communities it's supposed to serve,
-    in a way where receipts are part of the constitutional process and can't be short-circuited. It
-    helps historians isolate social concepts through geometric analysis rather than trusting the
-    interpretation of language models alone to find things.
-  </p>
-  <p class="lead" style="max-width:98ch;margin-top:18px">
-    It helps us understand the intent, love, passion and biases inherently embedded in the fibers of
-    our own spoken and written languages. And it does it in standard O(1) time; most queries take &lt;
-    100ms;
+    Our research focuses on examining concepts embedded _in every human language_ through the use of
+    Mathematics &amp; Geometric Deep Learning techniques; we aim to place trust and safety back in the
+    hands of individual communities to define for themselves, with receipts part of the constitution.
   </p>
   <p class="lead" style="max-width:98ch;margin-top:24px">
-    But, it goes even deeper. We aim to make the tools and the knowledge more generally accessible to
-    the average technically-minded person so that more people can explore the wonders and fascination
-    of the beautiful geometry that binds human languages together.
+    We focus heavily on examining the impact of advanced AI and Machine Learning on our culture, in
+    all ways that it affects us. Our core belief is that humanities can't get lost in the AI race, and
+    our immediate work is instrumenting that impact neutrally with strong bias mitigation and diligence.
   </p>
   <div class="btn-row" style="margin-top:32px">
-    <a class="btn btn--link" href="/concepts/dace.html">How the math works</a>
-    <a class="btn btn--link" href="/concepts/aldous.html">Aldous conceptually explained</a>
-    <a class="btn bth--link" href="https://codeberg.org/timthepost/semsage/src/branch/main/docs/Aldous_2-0.pdf">Aldous' academic literature</a>
-    <a class="btn btn--link" href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Source on Codeberg</a>
+    <a class="btn btn--link" href="https://codeberg.org/timthepost/semsage/src/branch/main/docs/Aldous_2-0.pdf">Aldous 2.0 (Academic Paper)</a>
+    <a class="btn btn--link" href="https://codeberg.org/timthepost/semsage" target="_blank" rel="noopener">Source Code &amp; Corpus</a>
   </div>
   <!--
   <div style="margin-top:40px;max-width:640px">
@@ -87,14 +78,10 @@
 </header>
 
 <section class="container section--tight">
-  <h2 class="eyebrow"><span class="idx">Who</span> This Collection Is For</h2>
+  <h2 class="eyebrow"><span class="idx">Who</span> This Cross-Pollination Collection Is For:</h2>
   <p class="lead" style="max-width:98ch;margin-bottom:36px">
   This collection is primarily aimed at researchers or enthusiasts who are interested in learning more about
-  the <a href="https://en.wikipedia.org/wiki/Information_geometry">geometry</a> that binds our language together in a safe, privacy and freedom-respecting way
-  without the use of Large Language Models (LLMs) or risk of any third-party telemetry. All dependencies in this
-  collection are built on and with free &amp; open source software, including the <a href="https://en.wikipedia.org/wiki/BERT_(language_model)">bidirectional
-  encoding models</a> that are used to vectorize text and images. The following groups of people are specifically
-  encouraged to explore it:
+  the <a href="https://en.wikipedia.org/wiki/Information_geometry">geometry</a> that binds our language together in a safe and privacy-respecting way without the use of Large Language Models (LLMs) or risk of any unknown third-party interests.
   </p>
   <ul>
     <li>Linguists &amp; Historians</li>
@@ -143,105 +130,6 @@
   </div>
 </section>
 
-<section class="container section--tight">
-  <h2 class="eyebrow"><span class="idx">Why</span> This Collection Is Mandated</h2>
-  <div class="tenets">
-    <div class="tenet reveal">
-      <span class="k">No SaaS</span>
-      <b>It runs where your data already is</b>
-      <p>The embedder, the store and the scorer are all local processes. A specimen never crosses a network hop to be scored. Nothing phones home — not even a font.</p>
-    </div>
-    <div class="tenet reveal" data-delay="90">
-      <span class="k">No LLM call</span>
-      <b>No generative inference, ever</b>
-      <p>Classification is arithmetic over embeddings. There is no model that could hallucinate a verdict, no prompt that could be jailbroken, and no inference bill that scales with your traffic.</p>
-    </div>
-    <div class="tenet reveal" data-delay="180">
-      <span class="k">No content</span>
-      <b>Geometry only, never the message</b>
-      <p>What is retained is a vector and a score. The tool measures meaning; it is not in the business of retaining what you wrote.</p>
-    </div>
-    <div class="tenet reveal" data-delay="270">
-      <span class="k">No black box</span>
-      <b>Every decision is reproducible</b>
-      <p>The model is one file. The weights are one array. Run it twice, get the same answer — and check the answer yourself if you don't trust it.</p>
-    </div>
-  </div>
-</section>
-
-<section class="container section">
-  <h2 class="eyebrow"><span class="idx">Where</span> This Collection Is Primarily Implemented</h2>
-  <h2 class="h2" style="max-width:98ch;margin-bottom:18px">Four layers. Nothing hidden between them.</h2>
-  <p class="lead" style="max-width:98ch;margin-bottom:36px">Each layer is a separate project with its own documentation, because each one answers a different question. Pick a row.</p>
-
-  <div class="stack">
-    <a class="stack__layer" href="/concepts/dace.html">
-      <span class="stack__tag">Method</span>
-      <span class="stack__body">
-        <b>DACE — Diagonal Affective Covariance Estimation</b>
-        <p>How a population of phrases becomes a distribution, and how text is measured against it. The whole scoring function, in one page.</p>
-      </span>
-      <span class="stack__go" aria-hidden="true">→</span>
-    </a>
-    <a class="stack__layer" href="/concepts/aldous.html">
-      <span class="stack__tag">Model</span>
-      <span class="stack__body">
-        <b>Aldous</b>
-        <p>The flagship trained classifier. 82 sensors across emotional, epistemic, partisan and structural axes, graduated by intensity. One file, ~2.8 MB.</p>
-      </span>
-      <span class="stack__go" aria-hidden="true">→</span>
-    </a>
-    <a class="stack__layer" href="/concepts/splinter.html">
-      <span class="stack__tag">Substrate</span>
-      <span class="stack__body">
-        <b>Splinter — the semantic breadboard</b>
-        <p>A lock-free shared-memory key-value store with a 768-float vector per slot. No socket, no copy, no central arbiter. The file a model lives in.</p>
-      </span>
-      <span class="stack__go" aria-hidden="true">→</span>
-    </a>
-    <a class="stack__layer stack__layer--base" href="/concepts/semsage.html">
-      <span class="stack__tag">Toolkit</span>
-      <span class="stack__body">
-        <b>SemSage</b>
-        <p>One shell script that owns the whole lifecycle — train, start, stop, retune, reseal, seed vision. Plus the gateway, the dashboard and the test harness.</p>
-      </span>
-      <span class="stack__go" aria-hidden="true">→</span>
-    </a>
-  </div>
-</section>
-
-<section class="container section">
-  <h2 class="eyebrow"><span class="idx">Now</span> Is The Answer To When You Can Use It!</h2>
-  <p class="lead" style="max-width:98ch;margin-bottom:36px">
-    Aldous is a real trained model with a real paper with real math, not a diagram. It
-    reads graduated axes — intensity, framing, tone — and it names the Huxley
-    lineage it was built against.
-  </p>
-
-  <div class="stats" style="margin-bottom:34px">
-    <div class="stat"><div class="v">82</div><div class="k">Graduated sensors</div></div>
-    <div class="stat"><div class="v">5</div><div class="k">Structural probes</div></div>
-    <div class="stat"><div class="v">768<small>d</small></div><div class="k">Embedding dims</div></div>
-    <div class="stat"><div class="v">~45<small>min</small></div><div class="k">Full training run</div></div>
-  </div>
-
-  <div class="grid grid--2">
-    <div class="callout">
-      <span class="label label--accent">Named for a warning</span>
-      <p>Aldous is named after <strong>Aldous Huxley</strong>, who wrote about the dangers of over-reliance on partisan and emotional framing. The model is built to make that framing <em>measurable</em> — which is only useful if someone is willing to look at the output.</p>
-    </div>
-    <div class="callout callout--warn">
-      <span class="label" style="color:var(--warn)">Head bias is real</span>
-      <p>The trainer's own notice, unedited: <strong>"If a human writes the head, the head will have the bias of the human."</strong> 85% of Aldous's phrases are human-written, 15% synthetic backfill. A classifier inherits the judgement of whoever wrote its examples.</p>
-    </div>
-  </div>
-
-  <div class="btn-row" style="margin-top:34px">
-    <a class="btn btn--primary" href="/concepts/aldous.html">The Aldous page <span class="arrow">→</span></a>
-    <a class="btn btn--ghost" href="https://codeberg.org/timthepost/semsage">Train your own</a>
-  </div>
-</section>
-
 <section class="container section">
   <h2 class="eyebrow"><span class="idx">How</span> To Use And Explore It</h2>
   <p class="lead" style="max-width:98ch;margin-bottom:36px">
@@ -249,15 +137,6 @@
   The easiest way is to use git to clone the <a href="https://codeberg.org/timthepost/semsage">SemSage</a>
   repository and follow the installation instructions. It's a couple of install scripts; nothing frightening.
   </p>
-  <div class="prose" style="max-width:100ch">
-    <p><em><strong>This is research software</strong></em>, and the site says so wherever it matters. Some things here are finished and measured; some are mid-build. Where a claim is provisional, the page says <strong>provisional</strong> rather than rounding up. Three you should know before you read further:</p>
-    <ul>
-      <li><strong>Observed-intent trip thresholds are not enforced on the server.</strong> The per-key trip configuration is parsed and stored, but the gateway does not yet compare against it. Trip decisions today are client policy. That is a deliberate staging choice, not an oversight, and the <a href="/concepts/erasure.html">Shunt Studio</a> says "would trip" for exactly this reason.</li>
-      <li><strong>The vision alignment harness under-reads.</strong> Its corpus was keyword-fetched and its labels inferred from the search query, never verified. The pipeline is sound — the labels were not. Treat every number from that harness as provisional until it runs on personally-labelled photographs.</li>
-      <li><strong>Splinter is in maintenance mode.</strong> Past 1.0, feature set broadly locked. This is the intended posture for a substrate, not a soft-landing: adding more would cost it its identity.</li>
-    </ul>
-    <p>Everything above is also written down in the repositories, in the places where someone would actually hit it.</p>
-  </div>
 </section>
 
 </main>

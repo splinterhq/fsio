@@ -434,7 +434,7 @@ body::before {
 .h2 {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.15rem, 3.2vw, 2.4rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-wrap: balance;
