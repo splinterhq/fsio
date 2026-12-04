@@ -49,8 +49,7 @@
 <main id="main">
 
 <header class="container phero">
-  <div class="eyebrow"><span class="idx">Concept 10</span> The discipline</div>
-  <h1 class="h1">Testing &amp; governance</h1>
+  <h1 class="h1">Testing &amp; Governance</h1>
   <p class="lead">
     A classifier that can silently change what it means is worse than one that
     breaks. So every concept has a declared tolerance band, every band has a
@@ -149,7 +148,7 @@
         widening the bands to accommodate a regression is how a tolerance system
         becomes a rubber stamp.
       </p>
-      <div class="callout">
+      <div class="callout" style="margin-top: 1em;">
         <span class="label label--accent">Running it</span>
         <p><code>python3 train/tests/check_sensors.py &lt;model&gt;</code> — needs a running scorer, which it finds from the model's own port file. <code>--all</code> runs every model; a bare run lists them. Exit code is the verdict, so it drops straight into CI. A config-only variant checks the declarations without needing a scorer at all.</p>
       </div>
@@ -187,8 +186,8 @@
         <li><strong>The elbow's exclusions.</strong> Which key families are held out of the curve, so a change there can't quietly move every reading in the model.</li>
         <li><strong>Freeze on reduced-motion.</strong> Every animation honors <code>prefers-reduced-motion</code>, in CSS and in the JavaScript that drives the canvases.</li>
       </ul>
-      <div class="callout callout--warn">
-        <span class="label" style="color:var(--warn)">The asymmetry to remember</span>
+      <div class="callout callout--warn" style="margin-top: 1em;">
+        <span class="label" style="color:var(--warn)">An asymmetry to remember</span>
         <p>Some of these guards <strong>fail open</strong> — a missed check still lets the run succeed. That's why they're pinned by tests rather than trusted by convention. A guard that fails silently is worse than no guard, because it looks like one.</p>
       </div>
       <p style="margin-top:26px">
